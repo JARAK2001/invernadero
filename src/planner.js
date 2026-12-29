@@ -1,4 +1,5 @@
 import './planner.css';
+import { cultivationSystems, systemOrder } from './cultivation-data.js';
 
 const storageKey = 'raiz-project-planner-v1';
 const categories = ['Estructura y cubierta', 'Cultivo', 'Riego', 'Electrónica y ventilación', 'Software y pruebas'];
@@ -27,8 +28,20 @@ const initialItems = [
 export function mountPlanner(section) {
   section.innerHTML = `
     <div class="planner-heading">
-      <div><h2 id="planner-title">Materiales y tareas</h2><p>Organiza lo que necesitas conseguir y las pruebas que faltan.</p></div>
+      <div>
+        <h2 id="planner-title">Materiales y tareas de construcción</h2>
+        <p>Organiza las tuberías, accesorios de riego, sensores y pruebas según el sistema de cultivo que elijas.</p>
+      </div>
       <output id="plan-progress" aria-live="polite"></output>
+    </div>
+    <div class="card planner-presets">
+      <div>
+        <strong>Cargar materiales sugeridos por sistema:</strong>
+        <span>Reemplaza o inicia la lista con el despiece didáctico de cada técnica.</span>
+      </div>
+      <div class="preset-buttons">
+        ${systemOrder.map(id => `<button type="button" class="plan-secondary" data-preset="${id}">${cultivationSystems[id].shortName}</button>`).join('')}
+      </div>
     </div>
     <div class="planner-grid">
       <form class="card plan-form" id="plan-form">
@@ -183,4 +196,33 @@ export function mountPlanner(section) {
   });
 
   render();
+
+  function loadPreset(systemId, confirmReplace = true) {
+    const sys = cultivationSystems[systemId];
+    if (!sys?.plannerItems) return;
+    if (confirmReplace && items.some(i => i.done) && !window.confirm(`¿Cargar la lista sugerida para «${sys.name}»? Se reemplazará la lista actual.`)) {
+      return;
+    }
+    items = sys.plannerItems.map(([cat, name, quantity, note], idx) => ({
+      id: `${systemId}-${idx}`,
+      category: cat,
+      name,
+      quantity,
+      notes: note,
+      done: false,
+    }));
+    resetForm();
+    save();
+    render();
+    section.querySelectorAll('[data-preset]').forEach(btn => {
+      btn.classList.toggle('preset-active', btn.dataset.preset === systemId);
+    });
+    feedback.textContent = `Lista actualizada para: ${sys.shortName}.`;
+  }
+
+  section.querySelectorAll('[data-preset]').forEach(btn => {
+    btn.addEventListener('click', () => loadPreset(btn.dataset.preset, true));
+  });
+
+  return { loadPreset };
 }

@@ -71,16 +71,18 @@ export function mountComponentInspector({ host, camera, onFocus }) {
     choice.replaceChildren();
     overlay.replaceChildren();
     markers = [];
-    Object.entries(model.entries ?? components).forEach(([id, [name]], index) => {
+    let count = 0;
+    Object.entries(model.entries ?? components).forEach(([id, [name]]) => {
       if (!model.points.has(id)) return;
-      const option = new Option(`${index + 1}. ${name}`, id);
+      count += 1;
+      const option = new Option(`${count}. ${name}`, id);
       choice.add(option);
       const node = document.createElement('button');
       node.type = 'button';
       node.className = 'component-marker';
-      node.textContent = String(index + 1);
+      node.textContent = String(count);
       node.title = name;
-      node.setAttribute('aria-label', `${index + 1}. ${name}`);
+      node.setAttribute('aria-label', `${count}. ${name}`);
       node.addEventListener('click', () => select(id));
       overlay.append(node);
       markers.push({ id, node, point: model.points.get(id) });

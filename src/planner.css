@@ -27,6 +27,34 @@ nav a:hover { text-decoration: underline; }
   font-size: .875rem;
   font-weight: 700;
 }
+.planner-presets {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 18px;
+  padding: 14px 18px;
+}
+.planner-presets strong {
+  display: block;
+  font-size: .9rem;
+  color: #244636;
+}
+.planner-presets span {
+  font-size: .8rem;
+  color: #65796c;
+}
+.preset-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+.preset-buttons .preset-active {
+  background: #254d3b;
+  border-color: #254d3b;
+  color: #fff;
+}
 .planner-grid { display: grid; grid-template-columns: minmax(240px, 310px) minmax(0, 1fr); gap: 20px; align-items: start; }
 .plan-form { display: grid; gap: 14px; }
 .plan-form h3 { margin: 0 0 4px; font-size: 1.1rem; }

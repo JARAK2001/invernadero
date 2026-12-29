@@ -1,0 +1,259 @@
+#guia-cultivos {
+  margin-top: 42px;
+  scroll-margin-top: 24px;
+  display: grid;
+  gap: 20px;
+}
+.guide-heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+.guide-heading h2 {
+  margin: 6px 0 0;
+  font: 800 clamp(1.4rem, 2.6vw, 2rem) Manrope, sans-serif;
+  letter-spacing: -0.6px;
+}
+.guide-heading p {
+  margin: 6px 0 0;
+  color: #5e7164;
+  font-size: .92rem;
+}
+.guide-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 5px;
+  background: #fff;
+  border: 1px solid #dce4db;
+  border-radius: 12px;
+}
+.guide-tab {
+  border: 0;
+  background: transparent;
+  color: #4b6355;
+  padding: 8px 13px;
+  border-radius: 8px;
+  font-size: .85rem;
+  font-weight: 700;
+}
+.guide-tab:hover { background: #eff5ee; }
+.guide-tab.active {
+  background: #254d3b;
+  color: #fff;
+}
+.guide-hero {
+  padding: 26px;
+  display: grid;
+  gap: 24px;
+}
+.guide-banner {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 20px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid #e4ece2;
+}
+.guide-banner > div:first-child {
+  flex: 1 1 460px;
+}
+.guide-badge {
+  display: inline-block;
+  padding: 5px 10px;
+  border-radius: 20px;
+  background: #eaf3e5;
+  color: #325e3f;
+  font-size: .76rem;
+  font-weight: 700;
+}
+.guide-banner h3 {
+  margin: 10px 0 8px;
+  font: 800 1.45rem Manrope, sans-serif;
+  color: #1f3c30;
+}
+.guide-banner p {
+  margin: 0;
+  color: #4d6255;
+  font-size: .94rem;
+  line-height: 1.65;
+}
+.guide-kpis {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(105px, 1fr));
+  gap: 10px;
+  flex: 0 1 410px;
+}
+.guide-kpis > div {
+  background: #f5f9f3;
+  border: 1px solid #dde7da;
+  border-radius: 12px;
+  padding: 13px 14px;
+}
+.guide-kpis b {
+  display: block;
+  font: 800 1.35rem Manrope, sans-serif;
+  color: #244d3b;
+}
+.guide-kpis small {
+  display: block;
+  margin-top: 4px;
+  font-size: .76rem;
+  color: #637769;
+  line-height: 1.35;
+}
+.guide-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.15fr;
+  gap: 22px;
+}
+.guide-block h4 {
+  margin: 0 0 9px;
+  font: 700 1rem Manrope, sans-serif;
+  color: #234938;
+}
+.guide-block h4 + p {
+  margin: 0 0 16px;
+  color: #4e6357;
+  font-size: .9rem;
+  line-height: 1.65;
+}
+.crop-list, .tip-list {
+  margin: 0;
+  padding-left: 18px;
+  display: grid;
+  gap: 8px;
+  color: #475d50;
+  font-size: .88rem;
+  line-height: 1.55;
+}
+.crop-list strong { color: #244636; }
+.irrigation-chain {
+  display: grid;
+  gap: 8px;
+}
+.chain-step {
+  text-align: left;
+  padding: 11px 13px;
+  border: 1px solid #d7e4d7;
+  border-radius: 10px;
+  background: #f8fbf7;
+  transition: border-color .15s, background .15s;
+}
+.chain-step:hover {
+  background: #edf5ec;
+  border-color: #9ec0aa;
+}
+.chain-step div {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+.chain-step strong {
+  font-size: .86rem;
+  color: #214837;
+}
+.chain-step span {
+  font-size: .75rem;
+  font-weight: 700;
+  color: #366c4e;
+  white-space: nowrap;
+}
+.chain-step p {
+  margin: 4px 0 0;
+  font-size: .82rem;
+  color: #556a5d;
+  line-height: 1.45;
+}
+.guide-automation {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 22px;
+  padding-top: 18px;
+  border-top: 1px solid #e4ece2;
+}
+.guide-compare-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+.guide-compare-head h3 {
+  margin: 0;
+  font: 800 1.15rem Manrope, sans-serif;
+}
+.guide-compare-head span {
+  font-size: .82rem;
+  color: #6b7d70;
+}
+.guide-table-wrap {
+  overflow-x: auto;
+}
+.guide-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: .87rem;
+  min-width: 720px;
+}
+.guide-table th {
+  text-align: left;
+  padding: 10px 12px;
+  color: #5c7163;
+  font-size: .78rem;
+  text-transform: uppercase;
+  letter-spacing: .6px;
+  border-bottom: 2px solid #e2eae0;
+}
+.guide-table td {
+  padding: 13px 12px;
+  border-bottom: 1px solid #ebf0e9;
+  color: #3d5346;
+  vertical-align: middle;
+}
+.guide-table td small {
+  display: block;
+  color: #708375;
+  font-size: .76rem;
+  margin-top: 2px;
+}
+.guide-table tr.active-row {
+  background: #f2f8f0;
+}
+.plant-pill {
+  display: inline-block;
+  padding: 4px 9px;
+  border-radius: 14px;
+  background: #e5f1e2;
+  color: #265338;
+  font-size: .82rem;
+}
+.guide-view-btn {
+  padding: 6px 11px;
+  border-radius: 8px;
+  border: 1px solid #c6d8cb;
+  background: #fff;
+  color: #244d3b;
+  font-size: .8rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.guide-view-btn:hover {
+  background: #254d3b;
+  border-color: #254d3b;
+  color: #fff;
+}
+@media (max-width: 920px) {
+  .guide-grid, .guide-automation { grid-template-columns: 1fr; }
+  .guide-kpis { flex: 1 1 100%; }
+}
+@media (max-width: 560px) {
+  .guide-hero { padding: 18px; }
+  .guide-kpis { grid-template-columns: 1fr; }
+}

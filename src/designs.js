@@ -1,6 +1,8 @@
 import * as THREE from 'three';
 import { installComponents } from './components.js';
 import { installMiniComponents } from './mini-components.js';
+import { cultivationSystems } from './cultivation-data.js';
+import { installCultivationSystem } from './cultivation-systems.js';
 
 export const designs = {
   gable: { name: 'Guadua a dos aguas', description: 'Dos faldones se encuentran en la cumbrera. Parte de la idea original de aprovechar la guadua disponible en casa.', frame: '#bba16a', heights: [1.5, 2.8], profile: [[-1, 0], [0, 1], [1, 0]] },
@@ -13,25 +15,34 @@ export const designs = {
   sawtooth: { name: 'Diente de sierra', description: 'El escalón superior deja una salida alta para el aire. La entrada de aire se ubica más abajo.', frame: '#657b73', heights: [1.6, 3.0], profile: [[-1, 0], [.12, 1], [.12, .49], [1, .13]], ventSegment: 1 },
 };
 
-export function modelSize(size, style) {
+export function modelSize(size, style, system = 'pyramid') {
   const full = size === 'full';
+  const minH = cultivationSystems[system]?.minHeights?.[size] ?? 0;
   if (size === 'mini') {
-    return { length: .60, width: .40, height: Math.round(designs[style].heights[0] * 30) / 100 };
+    const baseH = Math.round(designs[style].heights[0] * 30) / 100;
+    return { length: .60, width: .40, height: Math.max(baseH, minH) };
   }
-  return { length: full ? 6 : 2, width: full ? 3 : 1, height: designs[style].heights[Number(full)] };
+  return {
+    length: full ? 6 : 2,
+    width: full ? 3 : 1,
+    height: Math.max(designs[style].heights[Number(full)], minH),
+  };
 }
 
-export function createDesign(size, style) {
-  const { length, width, height } = modelSize(size, style);
+export function createDesign(size, style, system = 'pyramid') {
+  const { length, width, height } = modelSize(size, style, system);
   const full = size === 'full';
   const mini = size === 'mini';
   const design = designs[style];
+  const systemSpec = cultivationSystems[system] ?? cultivationSystems.pots;
   const base = mini ? .025 : .07;
   const halfLength = length / 2;
   const halfWidth = width / 2;
-  const eave = mini
+  const rawEave = mini
     ? ({ aFrame: .14, tunnel: .23 }[style] ?? .32)
     : style === 'aFrame' ? (full ? .65 : .44) : style === 'tunnel' ? (full ? 1.22 : .67) : (full ? 1.9 : 1.15);
+  const minWallEave = system === 'wall' ? (mini ? .34 : full ? 1.65 : 1.18) : 0;
+  const eave = Math.min(height - (mini ? .09 : .28), Math.max(rawEave, minWallEave));
   const roof = design.profile.map(([span, rise]) => [span * halfWidth, base + eave + rise * (height - eave)]);
   const root = new THREE.Group();
   const layers = Object.fromEntries(['structure', 'cover', 'plants', 'irrigation', 'dimensions', 'electronics'].map(name => [name, new THREE.Group()]));
@@ -182,62 +193,78 @@ export function createDesign(size, style) {
     rod([-halfLength, 1.41, -.24], [-halfLength, 1.41, .24], radius * .7, frame);
   }
 
-  const installEquipment = mini ? installMiniComponents : installComponents;
-  const equipment = installEquipment({ layers, root, box, cylinder, mesh, mat, rod }, { full, halfLength, halfWidth, base });
+  let equipment;
+  let setCutaway = () => {};
+  let hasCutaway = false;
 
-  function addPlant(x, y, z, spread) {
-    for (let i = 0; i < 9; i++) {
-      const angle = i * 2.4;
-      const leaf = mesh(leafGeo, leaves[i % leaves.length], layers.plants,
-        [x + .48 * spread * Math.cos(angle), y + .026 + i % 3 * .012, z + .48 * spread * Math.sin(angle)], 'plants');
-      leaf.scale.set(spread * .58, mini ? .010 : .021, spread);
-      leaf.rotation.set(Math.cos(angle) * .42, angle, Math.sin(angle) * .42);
+  if (system === 'pots') {
+    const installEquipment = mini ? installMiniComponents : installComponents;
+    equipment = installEquipment({ layers, root, box, cylinder, mesh, mat, rod }, { full, halfLength, halfWidth, base });
+
+    function addPlant(x, y, z, spread) {
+      for (let i = 0; i < 9; i++) {
+        const angle = i * 2.4;
+        const leaf = mesh(leafGeo, leaves[i % leaves.length], layers.plants,
+          [x + .48 * spread * Math.cos(angle), y + .026 + i % 3 * .012, z + .48 * spread * Math.sin(angle)], 'plants');
+        leaf.scale.set(spread * .58, mini ? .010 : .021, spread);
+        leaf.rotation.set(Math.cos(angle) * .42, angle, Math.sin(angle) * .42);
+      }
     }
-  }
 
-  function addEmitter(x, y, z) {
-    equipment.addEmitter(x, y, z);
-    const offset = mini ? .015 : .025;
-    const drop = mesh(dropGeo, water, layers.irrigation, [x, y - offset, z]);
-    drop.visible = false;
-    drop.userData = { startY: y - offset, fall: mini ? .025 : .10, phase: (drips.length * .19) % 1 };
-    drips.push(drop);
-  }
-  for (const side of [-1, 1]) {
-    const z = side * width * (mini ? .305 : .325);
-    const lineY = mini ? base + .149 : full ? .52 : .39;
-    const end = mini ? 0 : halfLength - (full ? .30 : .24);
-    equipment.connectRow(z, lineY, end);
-    if (mini) {
-      cylinder(.066, .046, .103, [0, base + .054, z], pot, layers.plants, 'plants');
-      cylinder(.061, .061, .007, [0, base + .104, z], soil, layers.plants, 'plants');
-      const rim = mesh(new THREE.TorusGeometry(.064, .004, 7, 24), pot, layers.plants, [0, base + .106, z], 'plants');
-      rim.rotation.x = Math.PI / 2;
-      addPlant(0, base + .111, z - .018, .036);
-      addEmitter(0, lineY, z + .018);
-      rod([0, lineY, z], [0, lineY, z + .018], .0034, mat('#137dba'), equipment.routes.hydraulic, null);
-    } else if (full) {
-      for (const x of [-1.46, 1.32]) {
-        const zz = side * .975;
-        box([2.55, .26, 1.0], [x, .20, zz], wood, layers.plants, 'plants');
-        box([2.46, .039, .9], [x, .34, zz], soil, layers.plants, 'plants');
-        for (let i = 0; i < 5; i++) {
-          const plantX = x - .95 + i * .475;
-          for (const offset of [-.22, .22]) addPlant(plantX, .38, zz + offset, .13);
-          addEmitter(plantX, lineY, z);
+    function addEmitter(x, y, z) {
+      equipment.addEmitter(x, y, z);
+      const offset = mini ? .015 : .025;
+      const drop = mesh(dropGeo, water, layers.irrigation, [x, y - offset, z]);
+      drop.visible = false;
+      drop.userData = { startY: y - offset, fall: mini ? .025 : .10, phase: (drips.length * .19) % 1 };
+      drips.push(drop);
+    }
+    for (const side of [-1, 1]) {
+      const z = side * width * (mini ? .305 : .325);
+      const lineY = mini ? base + .149 : full ? .52 : .39;
+      const end = mini ? 0 : halfLength - (full ? .30 : .24);
+      equipment.connectRow(z, lineY, end);
+      if (mini) {
+        cylinder(.066, .046, .103, [0, base + .054, z], pot, layers.plants, 'plants');
+        cylinder(.061, .061, .007, [0, base + .104, z], soil, layers.plants, 'plants');
+        const rim = mesh(new THREE.TorusGeometry(.064, .004, 7, 24), pot, layers.plants, [0, base + .106, z], 'plants');
+        rim.rotation.x = Math.PI / 2;
+        addPlant(0, base + .111, z - .018, .036);
+        addEmitter(0, lineY, z + .018);
+        rod([0, lineY, z], [0, lineY, z + .018], .0034, mat('#137dba'), equipment.routes.hydraulic, null);
+      } else if (full) {
+        for (const x of [-1.46, 1.32]) {
+          const zz = side * .975;
+          box([2.55, .26, 1.0], [x, .20, zz], wood, layers.plants, 'plants');
+          box([2.46, .039, .9], [x, .34, zz], soil, layers.plants, 'plants');
+          for (let i = 0; i < 5; i++) {
+            const plantX = x - .95 + i * .475;
+            for (const offset of [-.22, .22]) addPlant(plantX, .38, zz + offset, .13);
+            addEmitter(plantX, lineY, z);
+          }
+        }
+      } else {
+        for (let i = 0; i < 4; i++) {
+          const x = -.675 + i * .45;
+          cylinder(.145, .108, .23, [x, .195, z], pot, layers.plants, 'plants');
+          cylinder(.132, .132, .015, [x, .31, z], soil, layers.plants, 'plants');
+          addPlant(x, .33, z, .069);
+          addEmitter(x, lineY, z);
         }
       }
-    } else {
-      for (let i = 0; i < 4; i++) {
-        const x = -.675 + i * .45;
-        cylinder(.145, .108, .23, [x, .195, z], pot, layers.plants, 'plants');
-        cylinder(.132, .132, .015, [x, .31, z], soil, layers.plants, 'plants');
-        addPlant(x, .33, z, .069);
-        addEmitter(x, lineY, z);
-      }
     }
+    equipment.locate();
+  } else {
+    const built = installCultivationSystem(
+      system,
+      { layers, root, box, cylinder, mesh, mat, rod },
+      { size, full, mini, halfLength, halfWidth, base },
+    );
+    equipment = built.equipment;
+    drips.push(...built.drips);
+    setCutaway = built.setCutaway;
+    hasCutaway = built.hasCutaway;
   }
-  equipment.locate();
 
   function dimension(a, b, value) {
     rod(a, b, mini ? .002 : full ? .007 : .004, edges, layers.dimensions, null);
@@ -270,12 +297,11 @@ export function createDesign(size, style) {
   dimension([halfLength + gap, base, -halfWidth], [halfLength + gap, base, halfWidth], width);
   dimension([-halfLength - gap * .56, base, halfWidth], [-halfLength - gap * .56, base + height, halfWidth], height);
 
+  const capInfo = systemSpec.capacities[size];
   const details = {
     structure: ['Estructura', design.name, design.description, 'Medidas y uniones orientativas.'],
-    cover: ['Cubierta', 'Techo y cerramientos', design.description, 'Oculta esta capa para explorar el interior.'],
-    plants: mini
-      ? ['Cultivo', 'Dos macetas', 'En una bandeja que recoge el drenaje. La sonda se instala en una maceta para comprobar cómo cambia la humedad.', 'Puedes ensayar con agua y sustrato antes de plantar.']
-      : full ? ['Cultivo', 'Cuatro camas', 'Las camas se agrupan a ambos lados del pasillo. Su distribución admite distintos cultivos.', 'Los ejemplares del modelo son ilustrativos.'] : ['Cultivo', 'Ocho macetas', 'Dos hileras de cuatro macetas con acceso desde los laterales.', 'El cultivo aún se puede elegir.'],
+    cover: ['Cubierta', 'Techo y cerramientos', design.description, 'Oculta esta capa para explorar el interior con facilidad.'],
+    plants: ['Cultivo · ' + systemSpec.shortName, capInfo.summary, capInfo.detail, 'Pulsa los marcadores numerados para estudiar el sistema de riego paso a paso.'],
     door: ['Acceso', 'Entrada en el extremo', 'El vano conecta con el pasillo central de 0,90 m.', 'La puerta se representa abierta para ver el interior.'],
     ventilation: ['Ventilación', 'Entradas de aire y extracción', 'Las aberturas laterales y el extractor en el extremo ilustran formas de renovar el aire.', 'La ventilación se dimensionará con mediciones del lugar.'],
   };
@@ -284,5 +310,5 @@ export function createDesign(size, style) {
     materials.forEach(material => material.dispose());
     textures.forEach(texture => texture.dispose());
   }
-  return { root, layers, pickable, drips, details, dispose, equipment };
+  return { root, layers, pickable, drips, details, dispose, equipment, setCutaway, hasCutaway };
 }
