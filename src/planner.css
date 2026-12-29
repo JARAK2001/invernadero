@@ -7,7 +7,7 @@ nav a {
   font-weight: 700;
 }
 nav a:hover { text-decoration: underline; }
-#materiales { margin-top: 48px; scroll-margin-top: 24px; }
+#materiales { scroll-margin-top: 24px; }
 .planner-heading {
   display: flex;
   align-items: center;
@@ -98,8 +98,8 @@ nav a:hover { text-decoration: underline; }
 .plan-meta { font-size: .875rem; color: #526b5b; }
 .plan-meta p { margin: 4px 0 0; white-space: pre-wrap; }
 .plan-meta p:empty { display: none; }
-@media (max-width: 860px) {
-  .planner-grid { grid-template-columns: 1fr; }
+@media (max-width: 1160px) {
+  .planner-grid { grid-template-columns: minmax(0, 1fr); }
   .plan-row { grid-template-columns: minmax(0, 1fr) auto; }
   .plan-meta { grid-column: 1; grid-row: 2; padding-left: 25px; }
 }

@@ -10,137 +10,202 @@ import { mountLearningGuide } from './learning-guide.js';
 import './designs.css';
 
 const systemIcons = {
-  pyramid: `<svg viewBox="0 0 28 28" aria-hidden="true"><path d="M14 4L3 23h22L14 4z" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="8" cy="14" r="2" fill="currentColor"/><circle cx="20" cy="14" r="2" fill="currentColor"/><circle cx="5.5" cy="19" r="2" fill="currentColor"/><circle cx="22.5" cy="19" r="2" fill="currentColor"/><rect x="9" y="21" width="10" height="4" rx="1" fill="currentColor" opacity=".35"/></svg>`,
-  tower: `<svg viewBox="0 0 28 28" aria-hidden="true"><rect x="11" y="3" width="6" height="17" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M11 8L8 6m3 6L8 10m3 6l-3-2M17 8l3-2m-3 6l3-2m-3 6l3-2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><rect x="8.5" y="20" width="11" height="5.5" rx="1.5" fill="currentColor" opacity=".35" stroke="currentColor" stroke-width="1.6"/></svg>`,
+  pyramid: `<svg viewBox="0 0 28 28" aria-hidden="true"><path d="M14 4L3 23h22L14 4z" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="8" cy="14" r="2" fill="currentColor"/><circle cx="20" cy="14" r="2" fill="currentColor"/><circle cx="5.5" cy="19" r="2" fill="currentColor"/><circle cx="22.5" cy="19" r="2" fill="currentColor"/></svg>`,
+  tower: `<svg viewBox="0 0 28 28" aria-hidden="true"><rect x="11" y="3" width="6" height="17" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M11 8L8 6m3 6L8 10m3 6l-3-2M17 8l3-2m-3 6l3-2m-3 6l3-2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><rect x="8.5" y="20" width="11" height="5.5" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>`,
   wall: `<svg viewBox="0 0 28 28" aria-hidden="true"><path d="M6 4v20M22 4v20" stroke="currentColor" stroke-width="1.8" opacity=".45"/><rect x="4" y="6" width="20" height="3.6" rx="1.8" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="4" y="12.2" width="20" height="3.6" rx="1.8" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="4" y="18.4" width="20" height="3.6" rx="1.8" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>`,
   pots: `<svg viewBox="0 0 28 28" aria-hidden="true"><path d="M5 17h7l-1.2 6H6.2L5 17zm11 0h7l-1.2 6h-4.6L16 17z" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8.5 17v-4m0 0c-2-2-3-1-3-3 2 0 3 1 3 3zm0 0c2-2 3-1 3-3-2 0-3 1-3 3zm11 4v-4m0 0c-2-2-3-1-3-3 2 0 3 1 3 3zm0 0c2-2 3-1 3-3-2 0-3 1-3 3z" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>`,
 };
 
+const navIcons = {
+  lab: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3zm0 9l8-4.5M12 12v9m0-9L4 7.5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></svg>`,
+  guide: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H12v17H6.5A2.5 2.5 0 0 0 4 22.5v-17zm16 0A2.5 2.5 0 0 0 17.5 3H12v17h5.5a2.5 2.5 0 0 1 2.5 2.5v-17z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></svg>`,
+  compare: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19h16M7 16V9m5 7V5m5 11v-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>`,
+  materials: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4 6l1.5 1.5L8 5M4 12l1.5 1.5L8 11M4 18l1.5 1.5L8 17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+};
+
 document.querySelector('#app').innerHTML = `
-<header>
-  <div class="brand"><span>♧</span> raíz.</div>
-  <nav aria-label="Secciones">
-    <a href="#modelo">Modelo 3D</a>
-    <a href="#guia-cultivos">Guía de cultivos</a>
-    <a href="#componentes">Riego y electrónica</a>
-    <a href="#materiales">Materiales y tareas</a>
-  </nav>
-  <div class="location">Pescador, Caldono · <b>Cauca, Colombia</b></div>
-</header>
-<main>
-  <section class="intro" id="modelo">
-    <div>
-      <div class="eyebrow">Laboratorio interactivo de agricultura en espacios pequeños</div>
-      <h1>Explora formas de cultivar dentro de tu invernadero.</h1>
-      <p>Modelado 3D detallado de sistemas verticales en PVC, pirámides en "A", canaletas escalonadas y sus circuitos completos de riego y control.</p>
+<div class="app-shell" id="app-shell">
+  <aside class="app-sidebar" aria-label="Navegación principal">
+    <div class="sidebar-brand-row">
+      <div class="brand"><span>♧</span><div class="brand-text"><b>raíz.</b><small>Laboratorio de cultivo</small></div></div>
+      <button type="button" class="sidebar-collapse-btn" id="sidebar-toggle" title="Contraer o expandir barra lateral" aria-label="Contraer o expandir barra lateral">«</button>
     </div>
-    <span class="badge">Plataforma de aprendizaje · v0.2</span>
-  </section>
 
-  <section class="design-panel" aria-label="Configuración del sistema de cultivo y del invernadero">
-    <div class="system-selector-head">
-      <strong>1. Elige el sistema de cultivo interior</strong>
-      <a href="#guia-cultivos">Comparar cómo funciona cada uno ↓</a>
+    <div class="sidebar-group">
+      <span class="sidebar-label">Apartados</span>
+      <nav class="sidebar-nav" aria-label="Secciones de aprendizaje">
+        <button type="button" class="nav-item active" data-nav="lab" title="Laboratorio 3D">
+          <span class="nav-icon">${navIcons.lab}</span>
+          <span class="nav-text">Laboratorio 3D</span>
+        </button>
+        <button type="button" class="nav-item" data-nav="guide" title="Guía del sistema">
+          <span class="nav-icon">${navIcons.guide}</span>
+          <span class="nav-text">Guía del sistema</span>
+        </button>
+        <button type="button" class="nav-item" data-nav="compare" title="Comparar sistemas">
+          <span class="nav-icon">${navIcons.compare}</span>
+          <span class="nav-text">Comparar sistemas</span>
+        </button>
+        <button type="button" class="nav-item" data-nav="materials" title="Materiales y tareas">
+          <span class="nav-icon">${navIcons.materials}</span>
+          <span class="nav-text">Materiales y tareas</span>
+        </button>
+      </nav>
     </div>
-    <div class="system-cards" role="radiogroup" aria-label="Sistema de cultivo">
-      ${systemOrder.map(id => {
-        const sys = cultivationSystems[id];
-        return `<button type="button" class="system-card" role="radio" data-system="${id}" aria-checked="false">
-          <div class="system-card-top">
-            <span class="system-icon">${systemIcons[id]}</span>
-            <span class="system-cap" data-cap-for="${id}">${sys.capacities.prototype.plants} plantas</span>
+
+    <div class="sidebar-group sidebar-systems">
+      <span class="sidebar-label">Sistema de cultivo</span>
+      <div class="sidebar-system-list" role="radiogroup" aria-label="Sistema de cultivo activo">
+        ${systemOrder.map(id => {
+          const sys = cultivationSystems[id];
+          return `<button type="button" class="sys-item" role="radio" data-system="${id}" aria-checked="false" title="${sys.name}">
+            <span class="sys-icon">${systemIcons[id]}</span>
+            <span class="sys-info">
+              <strong>${sys.shortName}</strong>
+              <small data-cap-for="${id}">${sys.capacities.prototype.plants} plantas</small>
+            </span>
+          </button>`;
+        }).join('')}
+      </div>
+    </div>
+
+    <div class="sidebar-footer">
+      <span>Pescador, Caldono</span>
+      <b>Cauca, Colombia</b>
+    </div>
+  </aside>
+
+  <div class="app-stage">
+    <!-- APARTADO 1: LABORATORIO 3D CON VENTANAS MINIMIZABLES -->
+    <section class="stage-view active" id="view-lab" aria-label="Laboratorio 3D del invernadero">
+      <div class="viewer" id="viewer">
+        <div class="loading" id="loading">Preparando tu invernadero…</div>
+
+        <div class="viewer-info-pill">
+          <strong id="viewer-title">Invernadero de guadua</strong>
+          <small id="viewer-subtitle"></small>
+        </div>
+
+        <!-- Barra superior de ventanas minimizables -->
+        <div class="window-dock" role="toolbar" aria-label="Ventanas del invernadero">
+          <button type="button" class="dock-btn" data-dock="config" aria-expanded="false" title="Mostrar u ocultar ventana de estructura y medidas">
+            <span>⚙</span> <b>Estructura y escala</b>
+          </button>
+          <button type="button" class="dock-btn" data-dock="layers" aria-expanded="false" title="Mostrar u ocultar ventana de capas y riego">
+            <span>◫</span> <b>Capas y riego</b>
+          </button>
+          <button type="button" class="dock-btn" data-dock="piece" id="dock-piece" aria-expanded="false" title="Mostrar u ocultar ficha del componente seleccionado">
+            <span>🔎</span> <b id="dock-piece-label">Ficha de pieza</b>
+          </button>
+          <button type="button" class="dock-clear" id="minimize-all" title="Minimizar todas las ventanas para despejar el modelo 3D" aria-label="Minimizar todas las ventanas">⊟</button>
+        </div>
+
+        <!-- Contenedor lateral de ventanas flotantes minimizables -->
+        <div class="floating-windows" id="floating-windows">
+          <!-- Ventana 1: Estructura, escala y medidas -->
+          <section class="float-window" id="window-config" data-window="config" hidden>
+            <header class="float-header">
+              <div class="float-title-group">
+                <div>
+                  <strong>Estructura y escala</strong>
+                  <small id="viewer-pill">Modelo a escala · metros</small>
+                </div>
+              </div>
+              <button type="button" class="win-minimize" data-minimize="config" title="Minimizar ventana" aria-label="Minimizar estructura y escala">—</button>
+            </header>
+            <div class="float-body">
+              <div class="float-fields">
+                <label>Escala del invernadero
+                  <select id="model-size">
+                    <option value="mini">Mini de mesa · 60 × 40 cm</option>
+                    <option value="prototype" selected>Prototipo · 2 × 1 m</option>
+                    <option value="full">Invernadero completo · 6 × 3 m</option>
+                  </select>
+                </label>
+                <label>Cubierta / estructura
+                  <select id="model-design">${Object.entries(designs).map(([id, design]) => `<option value="${id}">${design.name}</option>`).join('')}</select>
+                </label>
+              </div>
+              <div class="dimensions compact-dims">
+                <div><b>2,0 <small style="display:inline">m</small></b><small>Largo</small></div>
+                <div><b>1,0 <small style="display:inline">m</small></b><small>Ancho</small></div>
+                <div><b>1,5 <small style="display:inline">m</small></b><small>Alto</small></div>
+              </div>
+              <div class="yield-metrics">
+                <div><span id="metric-plants">60 plantas</span><small>Capacidad</small></div>
+                <div><span id="metric-water">85 – 90 %</span><small>Ahorro hídrico</small></div>
+              </div>
+              <p class="note" id="dimensions-note"></p>
+            </div>
+          </section>
+
+          <!-- Ventana 2: Capas, corte didáctico y simulación de riego -->
+          <section class="float-window" id="window-layers" data-window="layers" hidden>
+            <header class="float-header">
+              <div class="float-title-group">
+                <div>
+                  <strong>Capas y simulación</strong>
+                  <small>Inspecciona el interior y el flujo</small>
+                </div>
+              </div>
+              <button type="button" class="win-minimize" data-minimize="layers" title="Minimizar ventana" aria-label="Minimizar capas y simulación">—</button>
+            </header>
+            <div class="float-body">
+              <label class="switch-row compact" id="cutaway-row"><span><b>Corte didáctico</b> (ver interior)</span><input class="switch" id="cutaway" type="checkbox"></label>
+              <label class="switch-row compact"><span><b>Simular riego</b> (flujo de agua)</span><input class="switch" id="water" type="checkbox"></label>
+              <label class="switch-row compact">Cubierta transparente<input class="switch" id="cover" type="checkbox" checked></label>
+              <label class="switch-row compact">Plantas y raíces<input class="switch" id="plants" type="checkbox" checked></label>
+              <label class="switch-row compact">Tuberías y equipos de riego<input class="switch" id="irrigation" type="checkbox" checked></label>
+              <label class="switch-row compact">Medidas de referencia<input class="switch" id="dimensions" type="checkbox" checked></label>
+              <div id="routes-slot"></div>
+            </div>
+          </section>
+          <!-- Ventana 3 (Ficha de pieza #N) se monta aquí desde component-inspector.js -->
+        </div>
+
+        <!-- Aviso ligero cuando se pulsa una parte general no numerada (techo, estructura, puerta) -->
+        <div class="structure-toast" id="structure-toast" hidden aria-live="polite">
+          <div>
+            <span id="toast-tag">Estructura</span>
+            <strong id="toast-title"></strong>
+            <p id="toast-text"></p>
           </div>
-          <strong>${sys.shortName}</strong>
-          <small>${sys.badge}</small>
-        </button>`;
-      }).join('')}
-    </div>
-    <div class="design-controls-bar">
-      <div class="design-controls">
-        <label>2. Escala del invernadero
-          <select id="model-size">
-            <option value="mini">Mini de mesa · 60 × 40 cm</option>
-            <option value="prototype" selected>Prototipo · 2 × 1 m</option>
-            <option value="full">Invernadero completo · 6 × 3 m</option>
-          </select>
-        </label>
-        <label>3. Estructura y cubierta
-          <select id="model-design">${Object.entries(designs).map(([id, design]) => `<option value="${id}">${design.name}</option>`).join('')}</select>
-        </label>
-      </div>
-      <p id="design-description" aria-live="polite"></p>
-    </div>
-  </section>
-
-  <section class="workspace">
-    <div class="viewer" id="viewer">
-      <div class="loading" id="loading">Preparando tu invernadero…</div>
-      <div class="viewer-top">
-        <div><strong id="viewer-title">Invernadero de guadua</strong><small id="viewer-subtitle"></small></div>
-        <span class="pill" id="viewer-pill">Modelo a escala · metros</span>
-      </div>
-      <div class="help">Arrastra para girar · Rueda para acercar · Pulsa un componente</div>
-      <div class="toolbar" role="group" aria-label="Vistas del modelo">
-        <button class="on" data-view="perspective">Perspectiva</button>
-        <button data-view="top">Superior</button>
-        <button data-view="front">Frontal</button>
-        <button id="reset" aria-label="Restablecer vista">↺</button>
-      </div>
-      <div class="compass" title="Orientación ilustrativa">N</div>
-    </div>
-
-    <aside class="sidebar">
-      <section class="card">
-        <h2>Espacio y capacidad <span>ESCALA 1:1</span></h2>
-        <div class="dimensions">
-          <div><b>2,0 <small style="display:inline">m</small></b><small>Largo</small></div>
-          <div><b>1,0 <small style="display:inline">m</small></b><small>Ancho</small></div>
-          <div><b>1,5 <small style="display:inline">m</small></b><small>Alto</small></div>
+          <button type="button" id="toast-close" aria-label="Cerrar nota">×</button>
         </div>
-        <div class="yield-metrics">
-          <div><span id="metric-plants">60 plantas</span><small>Capacidad estimada</small></div>
-          <div><span id="metric-water">85 – 90 %</span><small>Ahorro de agua</small></div>
+
+        <div class="compass" title="Orientación ilustrativa">N</div>
+        <div class="help">Arrastra para girar · Rueda para acercar · Pulsa un número para ver su función</div>
+        <div class="toolbar" role="group" aria-label="Vistas de cámara">
+          <button class="on" data-view="perspective">Perspectiva</button>
+          <button data-view="top">Superior</button>
+          <button data-view="front">Frontal</button>
+          <button id="reset" aria-label="Restablecer vista">↺</button>
         </div>
-        <p class="note" id="dimensions-note">Altura adaptada al sistema interior.</p>
-      </section>
+      </div>
+    </section>
 
-      <section class="card">
-        <h2>Explora por capas</h2>
-        <label class="switch-row">Cubierta transparente<input class="switch" id="cover" type="checkbox" checked></label>
-        <label class="switch-row">Plantas y raíces<input class="switch" id="plants" type="checkbox" checked></label>
-        <label class="switch-row">Sistema de riego<input class="switch" id="irrigation" type="checkbox" checked></label>
-        <label class="switch-row" id="cutaway-row">Corte didáctico (interior)<input class="switch" id="cutaway" type="checkbox"></label>
-        <label class="switch-row">Medidas de referencia<input class="switch" id="dimensions" type="checkbox" checked></label>
-        <label class="switch-row">Simular riego<input class="switch" id="water" type="checkbox"></label>
-        <p class="note">Activa «Corte didáctico» y «Simular riego» para ver circular el agua por dentro de tubos y tanques.</p>
-      </section>
+    <!-- APARTADO 2: GUÍA DEL SISTEMA -->
+    <section class="stage-view" id="view-guide" hidden aria-labelledby="guide-title"></section>
 
-      <section class="card detail" aria-live="polite">
-        <div class="tag" id="detail-tag">Sistema activo</div>
-        <h3 id="detail-title">Una estructura con raíces</h3>
-        <p id="detail-text"></p>
-        <p class="hint" id="detail-hint">Selecciona cualquier pieza o marcador numerado en el visor 3D.</p>
-      </section>
-    </aside>
-  </section>
+    <!-- APARTADO 3: COMPARATIVA DE SISTEMAS -->
+    <section class="stage-view" id="view-compare" hidden aria-labelledby="compare-title"></section>
 
-  <section class="bottom">
-    <div class="feature"><span class="icon">△</span><div><strong id="feat-1-title">Aprovechamiento vertical</strong><p id="feat-1-text">Multiplica las plantas por metro cuadrado cuidando la luz solar.</p></div></div>
-    <div class="feature"><span class="icon">💧</span><div><strong id="feat-2-title">Anatomía del riego</strong><p id="feat-2-text">Cascada en zigzag, lluvia interna en PVC o goteo escalonado.</p></div></div>
-    <div class="feature"><span class="icon">⌁</span><div><strong id="feat-3-title">Control con ESP32</strong><p id="feat-3-text">Sensores de nivel, ambiente y solución adaptados a cada cultivo.</p></div></div>
-  </section>
+    <!-- APARTADO 4: MATERIALES Y TAREAS -->
+    <section class="stage-view" id="view-materials" hidden aria-labelledby="planner-title">
+      <div class="section-page" id="materiales"></div>
+    </section>
+  </div>
+</div>`;
 
-  <section id="guia-cultivos" aria-labelledby="guide-title"></section>
-  <section id="materiales" aria-labelledby="planner-title"></section>
-  <footer>
-    <span>RAÍZ · Laboratorio de cultivo y aprendizaje en invernadero</span>
-    <span>Diseño didáctico orientativo. Pendientes, caudales, cargas de peso y uniones deben validarse al construir.</span>
-  </footer>
-</main>`;
-
+const appShell = document.querySelector('#app-shell');
+const sidebarToggle = document.querySelector('#sidebar-toggle');
 const planner = mountPlanner(document.querySelector('#materiales'));
 
 const host = document.querySelector('#viewer');
+const windowsContainer = document.querySelector('#floating-windows');
+const routesSlot = document.querySelector('#routes-slot');
+const toast = document.querySelector('#structure-toast');
+
 let renderer;
 try { renderer = new THREE.WebGLRenderer({ antialias: true, alpha: false }); }
 catch { document.querySelector('#loading').innerHTML = 'No se pudo iniciar WebGL. Abre esta página en un navegador con aceleración gráfica.'; throw new Error('WebGL no disponible'); }
@@ -195,6 +260,7 @@ const sizeSelect = document.querySelector('#model-size');
 const designSelect = document.querySelector('#model-design');
 if (['mini', 'prototype', 'full'].includes(params.get('escala'))) sizeSelect.value = params.get('escala');
 let currentSystem = systemOrder.includes(params.get('sistema')) ? params.get('sistema') : 'pyramid';
+let currentView = 'lab';
 
 let watering = false;
 let cutaway = false;
@@ -206,6 +272,107 @@ const waterToggle = document.querySelector('#water');
 const cutawayToggle = document.querySelector('#cutaway');
 const cutawayRow = document.querySelector('#cutaway-row');
 
+// Window Management (Minimizable Floating Panels)
+const dockButtons = new Map([...document.querySelectorAll('[data-dock]')].map(btn => [btn.dataset.dock, btn]));
+
+function closeOtherWindows(exceptId) {
+  for (const id of ['config', 'layers', 'piece']) {
+    if (id === exceptId) continue;
+    if (id === 'piece') {
+      if (inspector?.isOpen) inspector.setOpen(false);
+    } else {
+      const w = document.querySelector(`[data-window="${id}"]`);
+      const d = dockButtons.get(id);
+      if (w && !w.hidden) {
+        w.hidden = true;
+        d?.classList.remove('active');
+        d?.setAttribute('aria-expanded', 'false');
+      }
+    }
+  }
+}
+
+function setWindowOpen(winId, open) {
+  if (open) closeOtherWindows(winId);
+  if (winId === 'piece') {
+    inspector.setOpen(open);
+    return;
+  }
+  const win = document.querySelector(`[data-window="${winId}"]`);
+  const dock = dockButtons.get(winId);
+  if (!win || !dock) return;
+  win.hidden = !open;
+  dock.classList.toggle('active', open);
+  dock.setAttribute('aria-expanded', String(open));
+}
+
+const inspector = mountComponentInspector({
+  host,
+  windowsContainer,
+  routesContainer: routesSlot,
+  camera,
+  onFocus: focusComponent,
+  getSystemName: () => cultivationSystems[currentSystem].shortName,
+  onOpenChange: (isOpen, label) => {
+    if (isOpen) closeOtherWindows('piece');
+    const dock = dockButtons.get('piece');
+    document.querySelector('#dock-piece-label').textContent = label;
+    dock.classList.toggle('active', isOpen);
+    dock.setAttribute('aria-expanded', String(isOpen));
+    if (isOpen) toast.hidden = true;
+  },
+});
+
+dockButtons.forEach((btn, winId) => {
+  btn.addEventListener('click', () => {
+    const currentlyOpen = winId === 'piece'
+      ? inspector.isOpen
+      : !document.querySelector(`[data-window="${winId}"]`).hidden;
+    setWindowOpen(winId, !currentlyOpen);
+  });
+});
+
+windowsContainer.addEventListener('click', e => {
+  const minBtn = e.target.closest('[data-minimize]');
+  if (minBtn) setWindowOpen(minBtn.dataset.minimize, false);
+});
+
+document.querySelector('#minimize-all').addEventListener('click', () => {
+  ['config', 'layers', 'piece'].forEach(id => setWindowOpen(id, false));
+  toast.hidden = true;
+});
+
+document.querySelector('#toast-close').addEventListener('click', () => { toast.hidden = true; });
+
+// App Sidebar & Section View Router
+function switchView(viewId) {
+  currentView = viewId;
+  document.querySelectorAll('[data-nav]').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.nav === viewId);
+  });
+  document.querySelectorAll('.stage-view').forEach(sec => {
+    const match = sec.id === `view-${viewId}`;
+    sec.hidden = !match;
+    sec.classList.toggle('active', match);
+  });
+  if (viewId === 'lab') {
+    requestAnimationFrame(resize);
+  } else {
+    document.querySelector('.app-stage').scrollTo({ top: 0, behavior: 'instant' });
+  }
+}
+
+document.querySelectorAll('[data-nav]').forEach(btn => {
+  btn.addEventListener('click', () => switchView(btn.dataset.nav));
+});
+
+sidebarToggle.addEventListener('click', () => {
+  const collapsed = appShell.classList.toggle('sidebar-collapsed');
+  sidebarToggle.textContent = collapsed ? '»' : '«';
+  setTimeout(resize, 210);
+});
+
+// Layer & Simulation Switches
 waterToggle.addEventListener('change', () => {
   watering = waterToggle.checked;
   if (watering) {
@@ -232,7 +399,6 @@ for (const name of layerNames) {
   });
 }
 
-const inspector = mountComponentInspector({ host, camera, onFocus: focusComponent });
 const navigation = mountViewNavigation({
   host,
   camera,
@@ -268,17 +434,22 @@ function focusComponent(point, id) {
   controls.minDistance = sizeSelect.value === 'mini' ? .09 : .13;
   animateCamera(target.clone().addScaledVector(direction, distance), target);
   clearViewSelection();
-  if (matchMedia('(max-width: 760px)').matches) host.scrollIntoView({ block: 'start' });
 }
 
-const guide = mountLearningGuide(document.querySelector('#guia-cultivos'), {
-  onSelectSystem: (sysId, { scrollTo3d = false } = {}) => {
+const guide = mountLearningGuide({
+  guideSection: document.querySelector('#view-guide'),
+  compareSection: document.querySelector('#view-compare'),
+  onOpenLab: () => switchView('lab'),
+  onSelectSystem: (sysId, { targetView } = {}) => {
     setSystem(sysId);
-    if (scrollTo3d) document.querySelector('#modelo').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    if (targetView) switchView(targetView);
   },
   onInspectComponent: compId => {
-    document.querySelector('#viewer').scrollIntoView({ behavior: 'smooth', block: 'center' });
-    setTimeout(() => inspector.select(compId, true), 180);
+    switchView('lab');
+    requestAnimationFrame(() => {
+      resize();
+      inspector.select(compId, true, true);
+    });
   },
 });
 
@@ -321,19 +492,20 @@ function setView(name, immediate = false) {
   });
 }
 
-function showDetail(data) {
-  ['tag', 'title', 'text', 'hint'].forEach((id, i) => {
-    document.querySelector('#detail-' + id).textContent = data[i];
-  });
+function showStructureToast([tag, title, text]) {
+  document.querySelector('#toast-tag').textContent = tag;
+  document.querySelector('#toast-title').textContent = title;
+  document.querySelector('#toast-text').textContent = text;
+  toast.hidden = false;
 }
 
-function updateSystemCards(size) {
-  document.querySelectorAll('[data-system]').forEach(card => {
-    const id = card.dataset.system;
+function updateSidebarSystems(size) {
+  document.querySelectorAll('[data-system]').forEach(item => {
+    const id = item.dataset.system;
     const isSelected = id === currentSystem;
-    card.classList.toggle('selected', isSelected);
-    card.setAttribute('aria-checked', String(isSelected));
-    const capNode = card.querySelector(`[data-cap-for="${id}"]`);
+    item.classList.toggle('selected', isSelected);
+    item.setAttribute('aria-checked', String(isSelected));
+    const capNode = item.querySelector(`[data-cap-for="${id}"]`);
     if (capNode) capNode.textContent = `${cultivationSystems[id].capacities[size].plants} plantas`;
   });
 }
@@ -359,6 +531,7 @@ function selectDesign({ systemChanged = false } = {}) {
   }
   active = model;
   scene.add(active.root);
+  toast.hidden = true;
 
   cutawayToggle.disabled = !active.hasCutaway;
   cutawayRow.classList.toggle('disabled', !active.hasCutaway);
@@ -368,7 +541,7 @@ function selectDesign({ systemChanged = false } = {}) {
   layerNames.forEach(name => active.layers[name].visible = document.getElementById(name).checked);
   active.drips.forEach(drop => drop.visible = watering);
 
-  updateSystemCards(size);
+  updateSidebarSystems(size);
   guide.render(currentSystem, size);
 
   document.querySelector('#viewer-title').textContent = `${sys.shortName} · ${designs[style].name}`;
@@ -384,23 +557,6 @@ function selectDesign({ systemChanged = false } = {}) {
   document.querySelector('#metric-plants').textContent = `${cap.plants} plantas`;
   document.querySelector('#metric-water').textContent = sys.waterSaving.split(' (')[0];
   document.querySelector('#dimensions-note').textContent = cap.detail;
-  document.querySelector('#design-description').textContent = `${sys.description} Cubierta: ${designs[style].description}`;
-
-  document.querySelector('#feat-1-title').textContent = sys.shortName;
-  document.querySelector('#feat-1-text').textContent = cap.summary;
-  document.querySelector('#feat-2-title').textContent = `Riego · ${sys.waterSaving}`;
-  document.querySelector('#feat-2-text').textContent = sys.education.irrigationSteps[3]?.title.replace(/^\d+\.\s*/, '') ?? 'Entrega localizada a las raíces.';
-  document.querySelector('#feat-3-title').textContent = `Exposición · ${sys.sunExposure.split(' ')[0]}`;
-  document.querySelector('#feat-3-text').textContent = `Tolerancia sin red eléctrica: ${sys.powerTolerance.toLowerCase()}.`;
-
-  showDetail([
-    sys.badge,
-    sys.name,
-    cap.detail,
-    active.hasCutaway
-      ? 'Usa «Corte didáctico» y «Simular riego» para inspeccionar el flujo de agua y las raíces por dentro.'
-      : 'Selecciona cualquier pieza del modelo 3D para consultar su función.',
-  ]);
 
   const range = mini ? 2 : full ? 10 : 4.5;
   Object.assign(sun.shadow.camera, { left: -range, right: range, top: range, bottom: -range });
@@ -419,13 +575,12 @@ function setSystem(nextId) {
   selectDesign({ systemChanged: changed });
 }
 
-document.querySelectorAll('[data-system]').forEach(card => {
-  card.addEventListener('click', () => setSystem(card.dataset.system));
+document.querySelectorAll('[data-system]').forEach(item => {
+  item.addEventListener('click', () => setSystem(item.dataset.system));
 });
 sizeSelect.addEventListener('change', () => selectDesign());
 designSelect.addEventListener('change', () => selectDesign());
 
-// Initialize default view and load matching materials preset if localStorage was untouched
 if (!localStorage.getItem('raiz-project-planner-v1')) {
   planner.loadPreset(currentSystem, false);
 }
@@ -449,11 +604,14 @@ renderer.domElement.addEventListener('pointerup', event => {
   const hit = frontComponent ?? hits[0];
   if (!hit) return;
   const key = hit.object.userData.key;
-  if (!inspector.select(key) && active.details[key]) showDetail(active.details[key]);
+  if (!inspector.select(key, false, true) && active.details[key]) {
+    showStructureToast(active.details[key]);
+  }
 });
 
 function resize() {
   const { width, height } = host.getBoundingClientRect();
+  if (!width || !height) return;
   renderer.setSize(width, height);
   camera.aspect = width / height;
   camera.updateProjectionMatrix();
@@ -463,6 +621,7 @@ new ResizeObserver(resize).observe(host);
 resize();
 
 renderer.setAnimationLoop(time => {
+  if (currentView !== 'lab') return;
   if (transition) {
     const progress = THREE.MathUtils.clamp((time - transition.start) / 650, 0, 1);
     const eased = 1 - (1 - progress) ** 3;

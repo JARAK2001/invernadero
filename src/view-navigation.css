@@ -1,14 +1,15 @@
-.view-navigation { position: absolute; inset: 0; pointer-events: none; }
+.view-navigation { position: absolute; inset: 0; pointer-events: none; z-index: 2; }
 .view-modes {
   position: absolute;
-  top: 70px;
-  left: 22px;
+  top: 76px;
+  left: 18px;
   display: flex;
   gap: 4px;
   padding: 4px;
   border: 1px solid #d3dfd5;
   border-radius: 10px;
   background: #fafff9ed;
+  backdrop-filter: blur(8px);
   pointer-events: auto;
 }
 .view-modes button, .walk-pad button {
@@ -16,16 +17,16 @@
   border-radius: 6px;
   background: transparent;
   color: #345c47;
-  font-size: .8rem;
+  font-size: .79rem;
   font-weight: 700;
-  padding: 7px 9px;
+  padding: 6px 9px;
 }
 .view-modes button:hover, .walk-pad button:hover { background: #e3eee5; }
 .view-modes button[aria-pressed="true"], .walk-pad button:active { background: #254d3b; color: #fff; }
 .walk-pad {
   position: absolute;
-  right: 17px;
-  bottom: 112px;
+  left: 18px;
+  bottom: 76px;
   display: grid;
   grid-template-columns: repeat(3, 36px);
   gap: 3px;
@@ -53,7 +54,7 @@
   color: #345c47;
   background: #fafff9ed;
 }
-@media (max-width: 460px) {
-  .view-modes { top: 68px; left: 15px; }
-  .walk-pad { right: 12px; }
+@media (max-width: 600px) {
+  .view-modes { top: 72px; left: 12px; }
+  .walk-pad { left: 12px; bottom: 118px; }
 }
