@@ -1,0 +1,75 @@
+.component-inspector { border-color: #c7dcd0; scroll-margin-top: 18px; }
+.component-inspector h2 { margin-bottom: 14px; }
+.component-label { display: block; margin-bottom: 6px; color: #456152; font-size: .875rem; font-weight: 700; }
+.component-inspector select {
+  width: 100%;
+  padding: 9px 10px;
+  color: #243d34;
+  background: #f5f9f5;
+  border: 1px solid #b8cebf;
+  border-radius: 8px;
+  font: inherit;
+  font-size: .9rem;
+}
+.component-detail dl { margin: 12px 0; }
+.component-detail dt { margin: 8px 0 2px; color: #284e3d; font-size: .82rem; font-weight: 800; }
+.component-detail dd { margin: 0; color: #465b50; font-size: .875rem; line-height: 1.45; }
+#component-focus {
+  border: 1px solid #c4d4ca;
+  border-radius: 8px;
+  background: #edf5ef;
+  color: #254c38;
+  padding: 8px 11px;
+  font-size: .86rem;
+  font-weight: 700;
+}
+.component-routes {
+  display: grid;
+  gap: 8px;
+  padding: 0;
+  margin: 15px 0 0;
+  border: 0;
+}
+.component-routes legend { margin-bottom: 7px; font-size: .85rem; font-weight: 700; }
+.component-routes label { display: flex; align-items: center; gap: 8px; font-size: .88rem; color: #405a4a; }
+.component-routes input { margin: 0; accent-color: #38684a; }
+.component-routes i { width: 17px; height: 4px; border-radius: 6px; background: var(--route); }
+.component-markers { position: absolute; inset: 0; pointer-events: none; }
+.component-marker {
+  position: absolute;
+  top: -11px;
+  left: -11px;
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  border: 1px solid #f4faf1;
+  border-radius: 50%;
+  background: #214a3a;
+  color: #fff;
+  font-size: .69rem;
+  font-weight: 800;
+  box-shadow: 0 2px 6px #173f3d50;
+  pointer-events: auto;
+}
+.component-marker[aria-pressed="true"] { background: #ffe2a0; color: #2f2919; border-color: #845b25; z-index: 1; }
+.component-marker:focus-visible { outline: 2px solid #0e615a; outline-offset: 2px; z-index: 2; }
+.component-caption {
+  position: absolute;
+  left: 16px;
+  bottom: 108px;
+  padding: 6px 9px;
+  border: 1px solid #c7dcd0;
+  border-radius: 9px;
+  background: #f6fbf3ed;
+  color: #214a3a;
+  font-size: .75rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+.component-caption:hover { text-decoration: underline; }
+@media (min-width: 761px) {
+  .workspace .viewer { position: sticky; top: 12px; }
+}
+@media (max-width: 760px) {
+  .component-inspector { grid-column: 1 / -1; }
+}

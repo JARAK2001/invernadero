@@ -1,0 +1,59 @@
+.view-navigation { position: absolute; inset: 0; pointer-events: none; }
+.view-modes {
+  position: absolute;
+  top: 70px;
+  left: 22px;
+  display: flex;
+  gap: 4px;
+  padding: 4px;
+  border: 1px solid #d3dfd5;
+  border-radius: 10px;
+  background: #fafff9ed;
+  pointer-events: auto;
+}
+.view-modes button, .walk-pad button {
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: #345c47;
+  font-size: .8rem;
+  font-weight: 700;
+  padding: 7px 9px;
+}
+.view-modes button:hover, .walk-pad button:hover { background: #e3eee5; }
+.view-modes button[aria-pressed="true"], .walk-pad button:active { background: #254d3b; color: #fff; }
+.walk-pad {
+  position: absolute;
+  right: 17px;
+  bottom: 112px;
+  display: grid;
+  grid-template-columns: repeat(3, 36px);
+  gap: 3px;
+  border: 1px solid #d3dfd5;
+  border-radius: 12px;
+  background: #fafff9ed;
+  padding: 5px;
+  pointer-events: auto;
+  touch-action: none;
+}
+.walk-pad[hidden] { display: none; }
+.walk-pad button { height: 35px; padding: 0; font-size: 1rem; }
+.viewer canvas:focus-visible { outline: 2px solid #417e63; outline-offset: -3px; }
+.viewer[data-navigation="orbit"] canvas { cursor: grab; }
+.viewer[data-navigation="pan"] canvas { cursor: move; }
+.viewer[data-navigation="walk"] canvas { cursor: grab; }
+.viewer[data-navigation] canvas:active { cursor: grabbing; }
+.viewer .help { padding-inline: 8px; }
+.viewer[data-navigation="walk"] .help {
+  width: fit-content;
+  max-width: calc(100% - 32px);
+  margin-inline: auto;
+  padding: 5px 8px;
+  border-radius: 7px;
+  color: #345c47;
+  background: #fafff9ed;
+}
+@media (max-width: 460px) {
+  .view-modes { top: 68px; left: 15px; }
+  .walk-pad { right: 12px; }
+}
